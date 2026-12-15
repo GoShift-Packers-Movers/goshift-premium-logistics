@@ -1,40 +1,53 @@
 import { motion } from "framer-motion";
-import { Home, Bike, Package, Truck, ArrowRight, Route } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Home, Bike, Package, Truck, ArrowRight } from "lucide-react";
 
 const services = [
   {
     icon: Home,
     title: "Entire House Shifting - Within City",
+    cta: "Explore House Shifting",
+    to: "/services/house-shifting",
     description: "Make your local move effortless with our End-to-End City Shifting. We provide expert packing, secure transport, and professional reinstallation of electrical appliances and fittings for a move-in-ready home experience.",
     color: "from-accent/10 to-accent/5",
   },
   {
     icon: Home,
     title: "Entire House Shifting - Between City",
+    cta: "Explore Intercity House Shifting",
+    to: "/services/house-shifting",
     description: "Relocate stress-free with our Full House Shifting Service. We provide premium multi-layer packing and comprehensive insurance for your belongings, ensuring a secure, fully protected journey between cities with guaranteed delivery.",
     color: "from-navy/10 to-navy/5",
   },
   {
     icon: Package,
     title: "Part Load House Shifting",
+    cta: "Explore Packers & Movers",
+    to: "/services/packers-and-movers",
     description: "Move between cities affordably with our Part Load Shifting. We offer secure multi-layer packing and shared truck space to ensure on-time delivery while keeping your moving costs low.",
     color: "from-accent/10 to-accent/5",
   },
   {
     icon: Bike,
     title: "Bike Shifting Service",
+    cta: "Explore Bike Shifting",
+    to: "/services/bike-shifting",
     description: "Relocate your bike across cities with ease. Our professional bike shifting service ensures scratch-free transport using specialized carriers, secure packaging.",
     color: "from-navy/10 to-navy/5",
   },
   {
     icon: Truck,
     title: "Within City Truck",
+    cta: "Explore Intra-City Delivery",
+    to: "/services/intra-city-delivery",
     description: "Get reliable Within-City Truck Services for all your local transport needs. We guarantee on-time pickup and swift delivery, providing professional drivers and right-sized vehicles for a seamless moving experience.",
     color: "from-accent/10 to-accent/5",
   },
   {
     icon: Truck,
     title: "Outside City Truck",
+    cta: "Explore Outside City Transport",
+    to: "/services/outside-city-services",
     description: "Long-Distance Trucking Services. We specialize in inter-city transport, providing secure handling, real-time GPS tracking, and a commitment to on-time pickup and delivery All Over India.",
     color: "from-navy/10 to-navy/5",
   },
@@ -65,7 +78,7 @@ export default function ServicesSection() {
           <span className="inline-block rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent mb-4 tracking-wide uppercase">
             Our Services
           </span>
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+          <h2 id="services-heading" className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Everything You Need to{" "}
             <span className="text-gradient">Move Safely</span>
           </h2>
@@ -98,13 +111,13 @@ export default function ServicesSection() {
               <p className="text-muted-foreground text-sm leading-relaxed mb-5">
                 {service.description}
               </p>
-              <a
-                href="#"
+              <Link
+                to={service.to}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-all group-hover:gap-2.5"
               >
-                Learn More
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
+                {service.cta}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </motion.div>
           ))}
         </motion.div>

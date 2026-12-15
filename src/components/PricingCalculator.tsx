@@ -123,10 +123,11 @@ export default function PricingCalculator() {
             <div className="p-6 sm:p-8 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                  <label htmlFor="calc-pickup" className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-accent" /> Pickup Location
                   </label>
                   <input
+                    id="calc-pickup"
                     value={pickup}
                     onChange={(e) => setPickup(e.target.value)}
                     placeholder="e.g. Mumbai"
@@ -134,10 +135,11 @@ export default function PricingCalculator() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                  <label htmlFor="calc-drop" className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-accent" /> Drop Location
                   </label>
                   <input
+                    id="calc-drop"
                     value={drop}
                     onChange={(e) => setDrop(e.target.value)}
                     placeholder="e.g. Delhi"
@@ -147,10 +149,11 @@ export default function PricingCalculator() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                <label htmlFor="calc-service" className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
                   <Truck className="h-3.5 w-3.5 text-accent" /> Service Type
                 </label>
                 <select
+                  id="calc-service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
                   className="w-full rounded-xl border border-border bg-secondary/50 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent/30 transition-all appearance-none"
@@ -163,10 +166,11 @@ export default function PricingCalculator() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                <label htmlFor="calc-coupon" className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
                   <Tag className="h-3.5 w-3.5 text-accent" /> Coupon Code
                 </label>
                 <input
+                  id="calc-coupon"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value)}
                   placeholder="e.g. GOSHIFT20"

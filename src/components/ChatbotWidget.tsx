@@ -26,7 +26,7 @@ const botReplies: Record<string, string> = {
   "Services available":
     "We currently support House Shifting Services, Bike Shifting Services, Packers and Movers Services, Delivery Services, Intra-City Delivery Service and Outside City Services. Which one are you looking for?",
   "Talk to support":
-    "Connecting you to our support team... In the meantime, you can call us at 1800-123-456 (toll-free) or email hello@goshift.in 📞",
+    "Connecting you to our support team... In the meantime, you can call us at +91-9384900568 or email hello@goshift.in 📞",
 };
 
 function StaticChatbot() {
@@ -38,7 +38,7 @@ function StaticChatbot() {
 
   const sendMessage = (text: string) => {
     const userMsg: Message = { from: "user", text };
-    const reply = botReplies[text] || "Thanks for reaching out! Our team will get back to you shortly. Meanwhile, feel free to call us at 1800-123-456.";
+    const reply = botReplies[text] || "Thanks for reaching out! Our team will get back to you shortly. Meanwhile, feel free to call us at +91-9384900568.";
     setMessages((prev) => [...prev, userMsg, { from: "bot", text: reply }]);
     setInput("");
   };
@@ -46,6 +46,8 @@ function StaticChatbot() {
   return (
     <>
       <motion.button
+        type="button"
+        aria-label={isOpen ? "Close support chat" : "Open support chat"}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1, type: "spring" }}
@@ -129,6 +131,7 @@ function StaticChatbot() {
                 className="flex gap-2"
               >
                 <input
+                  aria-label="Type a support message"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type a message..."
@@ -136,6 +139,7 @@ function StaticChatbot() {
                 />
                 <button
                   type="submit"
+                  aria-label="Send message"
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-gradient text-accent-foreground transition-transform hover:scale-105"
                 >
                   <Send className="h-4 w-4" />

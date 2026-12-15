@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Seo } from "@/components/Seo";
 import houseShiftingCardImg from "@/assets/House-1.jpeg";
 import bikeShiftingCardImg from "@/assets/Bike-1.jpeg";
 
@@ -12,14 +13,14 @@ const services = [
       "Apartment and villa shifting with professional packing, careful loading and organised setup at your new home.",
   },
   {
-    id: "office-relocation",
+    id: "bike-shifting",
     name: "Bike Shifting Services",
     image: bikeShiftingCardImg,
     description:
       "Doorstep bike pickup, secure packing and transport with ramps and wheel chocks designed for two-wheelers.",
   },
   {
-    id: "vehicle-transport",
+    id: "packers-and-movers",
     name: "Packers and Movers Services",
     image:
       "https://images.pexels.com/photos/7464704/pexels-photo-7464704.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -27,7 +28,7 @@ const services = [
       "End-to-end packers and movers support for full-house moves, partial moves and small offices in your city.",
   },
   {
-    id: "warehouse-storage",
+    id: "delivery-services",
     name: "Delivery Services",
     image:
       "https://images.pexels.com/photos/4484076/pexels-photo-4484076.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -35,7 +36,7 @@ const services = [
       "Point-to-point deliveries using mini trucks and tempos for furniture, appliances, and store orders.",
   },
   {
-    id: "packing-moving",
+    id: "intra-city-delivery",
     name: "Intra-City Delivery Service",
     image:
       "https://images.pexels.com/photos/6169054/pexels-photo-6169054.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -43,7 +44,7 @@ const services = [
       "Fast within-city pickup and drop across popular neighbourhoods with slot-based scheduling.",
   },
   {
-    id: "international-moving",
+    id: "outside-city-services",
     name: "Outside City Services",
     image:
       "https://images.pexels.com/photos/4484077/pexels-photo-4484077.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -64,6 +65,11 @@ const cardVariants = {
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-background pt-24">
+      <Seo
+        title="Moving, Packing & Truck Transport Services"
+        description="Explore GoShift services: within-city and inter-city house shifting, bike transport, mini trucks, and delivery solutions with transparent quotes."
+        canonical="/services"
+      />
       {/* Hero */}
       <section className="py-16 lg:py-20">
           <div className="container mx-auto px-6">

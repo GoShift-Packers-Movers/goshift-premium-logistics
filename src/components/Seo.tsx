@@ -6,11 +6,21 @@ type SeoProps = {
   canonical?: string;
   ogImage?: string;
   type?: "website" | "article";
-  /** One or more JSON‑LD schema objects */
+  noindex?: boolean;
+  /** One or more JSON-LD schema objects */
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
 };
 
-const APP_ORIGIN = typeof window !== "undefined" ? window.location.origin : "https://goshift.in";
+const CANONICAL_ORIGIN = "https://goshift.in";
+const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/og-image.png`;
+
+function toAbsoluteUrl(pathOrUrl: string): string {
+  if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) {
+    return pathOrUrl;
+  }
+  const normalized = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+  return `${CANONICAL_ORIGIN}${normalized}`;
+}
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -23,10 +33,33 @@ function upsertMeta(selector: string, attributes: Record<string, string>) {
   });
 }
 
-export function Seo({ title, description, canonical, ogImage, type = "website", jsonLd }: SeoProps) {
+function upsertLink(selector: string, attributes: Record<string, string>) {
+  let link = document.head.querySelector<HTMLLinkElement>(selector);
+  if (!link) {
+    link = document.createElement("link");
+    document.head.appendChild(link);
+  }
+  Object.entries(attributes).forEach(([key, value]) => {
+    link!.setAttribute(key, value);
+  });
+}
+
+export function Seo({ title, description, canonical, ogImage, type = "website", noindex = false, jsonLd }: SeoProps) {
   useEffect(() => {
-    const fullTitle = `${title} | GoShift`;
+    const fullTitle = title.includes("GoShift") ? title : `${title} | GoShift`;
     document.title = fullTitle;
+
+    const existingRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (noindex) {
+      upsertMeta('meta[name="robots"]', { name: "robots", content: "noindex, follow" });
+    } else if (existingRobots) {
+      existingRobots.parentElement?.removeChild(existingRobots);
+    }
+
+    const resolvedCanonical = toAbsoluteUrl(
+      canonical ?? (typeof window !== "undefined" ? window.location.pathname || "/" : "/")
+    );
+    const resolvedOgImage = toAbsoluteUrl(ogImage ?? DEFAULT_OG_IMAGE);
 
     // Basic description
     upsertMeta('meta[name="description"]', {
@@ -47,27 +80,25 @@ export function Seo({ title, description, canonical, ogImage, type = "website", 
       property: "og:type",
       content: type,
     });
-    if (ogImage) {
-      upsertMeta('meta[property="og:image"]', {
-        property: "og:image",
-        content: ogImage,
-      });
-    }
-    if (canonical) {
-      const url = canonical.startsWith("http") ? canonical : `${APP_ORIGIN}${canonical}`;
-      upsertMeta('meta[property="og:url"]', {
-        property: "og:url",
-        content: url,
-      });
-      // Canonical link
-      let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (!link) {
-        link = document.createElement("link");
-        link.setAttribute("rel", "canonical");
-        document.head.appendChild(link);
-      }
-      link.setAttribute("href", url);
-    }
+    upsertMeta('meta[property="og:image"]', {
+      property: "og:image",
+      content: resolvedOgImage,
+    });
+    upsertMeta('meta[property="og:url"]', {
+      property: "og:url",
+      content: resolvedCanonical,
+    });
+
+    // Self-referencing canonical and hreflang="en"
+    upsertLink('link[rel="canonical"]', {
+      rel: "canonical",
+      href: resolvedCanonical,
+    });
+    upsertLink('link[rel="alternate"][hreflang="en"]', {
+      rel: "alternate",
+      hreflang: "en",
+      href: resolvedCanonical,
+    });
 
     // Twitter
     upsertMeta('meta[name="twitter:card"]', {
@@ -82,15 +113,12 @@ export function Seo({ title, description, canonical, ogImage, type = "website", 
       name: "twitter:description",
       content: description,
     });
-    if (ogImage) {
-      upsertMeta('meta[name="twitter:image"]', {
-        name: "twitter:image",
-        content: ogImage,
-      });
-    }
+    upsertMeta('meta[name="twitter:image"]', {
+      name: "twitter:image",
+      content: resolvedOgImage,
+    });
 
-    // JSON‑LD structured data
-    // Remove previous injected scripts
+    // JSON-LD structured data
     document
       .querySelectorAll('script[type="application/ld+json"][data-goshift-seo="true"]')
       .forEach((el) => el.parentElement?.removeChild(el));
@@ -105,8 +133,7 @@ export function Seo({ title, description, canonical, ogImage, type = "website", 
         document.head.appendChild(script);
       });
     }
-  }, [title, description, canonical, ogImage, type, jsonLd]);
+  }, [title, description, canonical, ogImage, type, noindex, jsonLd]);
 
   return null;
 }
-

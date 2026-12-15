@@ -18,7 +18,7 @@ const pages: Record<
     title: "Packers and Movers in Ahmedabad",
     h1: "Trusted Packers and Movers in Ahmedabad",
     description:
-      "Book trusted packers and movers in Ahmedabad with GoShift for safe house shifting, apartment moves and local relocations across the city.",
+      "Book verified packers and movers in Ahmedabad for house shifting, office moves, and intercity transport with a dedicated move coordinator.",
     city: "Ahmedabad",
     breadcrumb: [
       { name: "Home", path: "/" },

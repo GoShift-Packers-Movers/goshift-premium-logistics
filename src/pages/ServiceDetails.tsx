@@ -45,7 +45,7 @@ const serviceConfigs = {
     ],
     gallery: [houseHeroImg, houseGallery2Img, houseHeroImg],
   },
-  "office-relocation": {
+  "bike-shifting": {
     title: "Bike Shifting Services",
     heroImage: bikeHeroImg,
     tagline: "Two-wheeler relocation with doorstep pickup, protective packing and secure bike cradles.",
@@ -78,45 +78,43 @@ const serviceConfigs = {
     ],
     gallery: [bikeGallery2Img, bikeGallery3Img, bikeGallery4Img],
   },
-  "vehicle-transport": {
+  "packers-and-movers": {
     title: "Packers and Movers Services",
-    heroImage:
-      "https://images.pexels.com/photos/7464704/pexels-photo-7464704.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    tagline: "End-to-end packers and movers solutions for full-house moves and compact city moves.",
+    heroImage: houseHeroImg,
+    tagline:
+      "End-to-end packers and movers for 1BHK–4BHK homes and compact city moves with multi-layer packing, GPS tracking, and upfront quotes.",
     howTitle: "How our packers and movers service works",
     howIntro:
-      "From cartons and bubble wrap to trained manpower and vehicles, GoShift provides a complete packers and movers solution so you do not have to coordinate multiple vendors.",
+      "From multi-layer cartons, bubble wrap, stretch film, and corrugated sheets to background-verified crews and GPS-enabled trucks, GoShift manages your entire relocation under one roof. Whether you are planning a local 1BHK/2BHK apartment move, a full villa shift, or a part-load intercity relocation, your dedicated move coordinator handles inventory planning, dismantling, loading, transit updates, and placement at destination with transparent, itemized pricing.",
     steps: [
       {
         icon: Truck,
-        title: "Survey & planning",
-        text: "We estimate required cartons, packing material and crew size based on the number of rooms and special items.",
+        title: "Pre-move survey & itemized quote",
+        text: "We review your room count, appliance list, floor level, elevator access, and parking distance to assign the right crew size, packing cartons, and dedicated or shared truck with zero hidden charges.",
       },
       {
         icon: Clock,
-        title: "Systematic packing",
-        text: "Items are packed category-wise with clear labels so cartons are easy to identify and unpack at destination.",
+        title: "Multi-layer packing & safe loading",
+        text: "Furniture is dismantled as needed and wrapped in corrugated sheets and stretch film; glassware, kitchenware, and electronics receive foam and bubble-wrap protection inside clearly labeled room-wise cartons.",
       },
       {
         icon: ShieldCheck,
-        title: "Move execution",
-        text: "Loading, transport and unloading are coordinated by a single move coordinator, minimising confusion at both ends.",
+        title: "GPS-tracked transit & room placement",
+        text: "Your assigned move coordinator shares live status updates during transit, oversees unloading into the designated rooms, completes basic furniture reassembly, and clears used packing debris.",
       },
     ],
     benefits: [
-      "Single vendor responsible for complete packers and movers scope.",
-      "Standardised packing material and methods across cities.",
-      "Experienced supervisors to guide crews on complex moves.",
-      "Flexible plans for full-house, partial and small moves.",
-      "Damage protection options available for high-value consignments.",
+      "Single dedicated move coordinator from pre-move survey through final room placement.",
+      "Standardised multi-layer packing (cartons, bubble wrap, stretch film, corrugated sheets) across all cities.",
+      "Background-verified crews trained for apartment associations, gated communities, and fragile appliances.",
+      "Flexible options for full-truck dedicated moves, affordable part-load shifting, and compact city moves.",
+      "Comprehensive transit insurance coverage options up to ₹10 Lakhs with clear terms shared upfront.",
+      "IBA-approved billing, LR consignment notes, and itemized GST invoices for bank employee transfer reimbursements across South Tamil Nadu and Bangalore.",
+      "Transparent itemized quotations listing inclusions, floor/stair rules, and expected delivery windows.",
     ],
-    gallery: [
-      "https://images.pexels.com/photos/7464704/pexels-photo-7464704.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      "https://images.pexels.com/photos/5025660/pexels-photo-5025660.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      "https://images.pexels.com/photos/5025665/pexels-photo-5025665.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    ],
+    gallery: [houseHeroImg, houseGallery2Img, houseHeroImg],
   },
-  "warehouse-storage": {
+  "delivery-services": {
     title: "Delivery Services",
     heroImage:
       "https://images.pexels.com/photos/4484076/pexels-photo-4484076.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -154,7 +152,7 @@ const serviceConfigs = {
       "https://images.pexels.com/photos/5025631/pexels-photo-5025631.jpeg?auto=compress&cs=tinysrgb&w=1200",
     ],
   },
-  "packing-moving": {
+  "intra-city-delivery": {
     title: "Intra-City Delivery Service",
     heroImage:
       "https://images.pexels.com/photos/6169054/pexels-photo-6169054.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -192,7 +190,7 @@ const serviceConfigs = {
       "https://images.pexels.com/photos/5025642/pexels-photo-5025642.jpeg?auto=compress&cs=tinysrgb&w=1200",
     ],
   },
-  "international-moving": {
+  "outside-city-services": {
     title: "Outside City Services",
     heroImage:
       "https://images.pexels.com/photos/4484077/pexels-photo-4484077.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -234,15 +232,35 @@ const serviceConfigs = {
 
 export default function ServiceDetailsPage() {
   const { slug } = useParams<{ slug: keyof typeof serviceConfigs }>();
-  const config = (slug && serviceConfigs[slug]) || serviceConfigs["house-shifting"];
+  const resolvedSlug = slug && serviceConfigs[slug] ? slug : "house-shifting";
+  const config = serviceConfigs[resolvedSlug];
+  const serviceUrl = `https://goshift.in/services/${resolvedSlug}`;
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: config.title,
+    serviceType: config.title,
+    url: serviceUrl,
+    description: config.tagline,
+    provider: {
+      "@id": "https://goshift.in/#organization",
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+  };
 
   return (
     <div className="min-h-screen bg-background pt-24">
       <Seo
-        title={`${config.title} Service`}
+        title={config.title}
         description={config.tagline}
-        canonical={`/services/${slug || "house-shifting"}`}
+        canonical={`/services/${resolvedSlug}`}
         type="article"
+        jsonLd={serviceJsonLd}
       />
       <main>
         {/* Hero */}
@@ -252,7 +270,6 @@ export default function ServiceDetailsPage() {
               src={config.heroImage}
               alt={`GoShift ${config.title}`}
               className="h-full w-full object-cover"
-              loading="lazy"
               decoding="async"
               width="1600"
               height="900"

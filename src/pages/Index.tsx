@@ -11,8 +11,8 @@ const Index = () => {
   return (
     <>
       <Seo
-        title="Packers and Movers, Truck Transport & House Shifting Services"
-        description="GoShift offers reliable packers and movers, truck transport and house shifting services with trained crews, transparent pricing and live tracking across major Indian cities."
+        title="Packers & Movers, House Shifting & Truck Transport"
+        description="Book verified packers and movers, house shifting, bike transport, and truck delivery across India with upfront pricing and live GPS tracking."
         canonical="/"
         type="website"
       />

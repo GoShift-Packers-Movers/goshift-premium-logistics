@@ -19,7 +19,7 @@ export default function CTASection() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-3xl font-extrabold text-primary-foreground sm:text-4xl lg:text-5xl leading-tight">
+          <h2 id="cta-heading" className="text-3xl font-extrabold text-primary-foreground sm:text-4xl lg:text-5xl leading-tight">
             Ready to Make Your
             <br />
             <span className="text-gradient">Next Move?</span>
@@ -36,11 +36,11 @@ export default function CTASection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href="tel:+911800123456"
+              href="tel:+919384900568"
               className="flex items-center gap-2 rounded-xl glass-dark px-8 py-4 text-base font-medium text-primary-foreground/90 transition-all hover:bg-primary-foreground/10"
             >
-              <Phone className="h-4 w-4 text-accent" />
-              1800-123-456
+              <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+              +91-9384900568
             </a>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2">

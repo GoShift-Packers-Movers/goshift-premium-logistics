@@ -1,85 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://goshift.in/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/services/house-shifting</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://goshift.in/services/office-relocation</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://goshift.in/services/bike-shifting</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://goshift.in/services/vehicle-transport</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://goshift.in/services/packers-and-movers</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/services/delivery-services</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/services/intra-city-delivery</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/services/outside-city-services</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/madurai</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/city/chennai</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://goshift.in/city/coimbatore</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://goshift.in/city/tirunelveli</loc>
-  </url>
-  <url>
-    <loc>https://goshift.in/city/tiruchirappalli</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/city/theni</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/tirunelveli</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/dindigul</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/bangalore</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/sivakasi</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/virudhunagar</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/coimbatore</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/city/tiruchirappalli</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/packers-movers-ahmedabad</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/mini-truck-mumbai</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/intercity-transport-delhi</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/gallery</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/blog</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/blog/how-to-prepare-for-house-shifting</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/blog/office-relocation-with-minimal-downtime</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/blog/how-goshift-keeps-your-vehicle-safe</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/offers</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/pricing</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/apps</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/about</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/contact</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://goshift.in/sitemap</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/privacy-policy</loc>
-  </url>
-  <url>
-    <loc>https://goshift.in/delete-account</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/terms-of-service</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/refund-policy</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://goshift.in/cookie-policy</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>
-

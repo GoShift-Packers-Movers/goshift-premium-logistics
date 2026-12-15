@@ -2,33 +2,34 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 
 import Index from "./pages/Index";
-import ServicesPage from "./pages/Services";
-import ServiceDetailsPage from "./pages/ServiceDetails";
-import CityServicePage from "./pages/CityService";
-import GalleryPage from "./pages/Gallery";
-import BlogListPage from "./pages/BlogList";
-import BlogPostPage from "./pages/BlogPost";
-import OffersPage from "./pages/Offers";
-import AboutPage from "./pages/About";
-import ContactPage from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import PricingPage from "./pages/Pricing";
-import PrivacyPolicyPage from "./pages/PrivacyPolicy";
-import DeleteAccountPage from "./pages/DeleteAccount";
-import TermsOfServicePage from "./pages/TermsOfService";
-import RefundPolicyPage from "./pages/RefundPolicy";
-import CookiePolicyPage from "./pages/CookiePolicy";
-import ServiceCitySeoPage from "./pages/ServiceCitySeoPage";
-import SitemapPage from "./pages/SitemapPage";
-import AppsPage from "./pages/Apps";
-import SharedPackersBookingReview from "./pages/SharedPackersBookingReview";
+
+const ServicesPage = lazy(() => import("./pages/Services"));
+const ServiceDetailsPage = lazy(() => import("./pages/ServiceDetails"));
+const CityServicePage = lazy(() => import("./pages/CityService"));
+const GalleryPage = lazy(() => import("./pages/Gallery"));
+const BlogListPage = lazy(() => import("./pages/BlogList"));
+const BlogPostPage = lazy(() => import("./pages/BlogPost"));
+const OffersPage = lazy(() => import("./pages/Offers"));
+const AboutPage = lazy(() => import("./pages/About"));
+const ContactPage = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const PricingPage = lazy(() => import("./pages/Pricing"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicy"));
+const DeleteAccountPage = lazy(() => import("./pages/DeleteAccount"));
+const TermsOfServicePage = lazy(() => import("./pages/TermsOfService"));
+const RefundPolicyPage = lazy(() => import("./pages/RefundPolicy"));
+const CookiePolicyPage = lazy(() => import("./pages/CookiePolicy"));
+const ServiceCitySeoPage = lazy(() => import("./pages/ServiceCitySeoPage"));
+const SitemapPage = lazy(() => import("./pages/SitemapPage"));
+const AppsPage = lazy(() => import("./pages/Apps"));
+const SharedPackersBookingReview = lazy(() => import("./pages/SharedPackersBookingReview"));
 
 const ChatbotWidget = lazy(() => import("@/components/ChatbotWidget"));
 
@@ -40,14 +41,27 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-foreground shadow-lg"
+      >
+        Skip to main content
+      </a>
       {!hideSiteChrome && <Navbar />}
-      <main className="flex-1 flex flex-col">
-        <Routes>
+      <main id="main-content" className="flex-1 flex flex-col">
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
+          <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/office-relocation" element={<Navigate to="/services/bike-shifting" replace />} />
+          <Route path="/services/vehicle-transport" element={<Navigate to="/services/packers-and-movers" replace />} />
+          <Route path="/services/warehouse-storage" element={<Navigate to="/services/delivery-services" replace />} />
+          <Route path="/services/packing-moving" element={<Navigate to="/services/intra-city-delivery" replace />} />
+          <Route path="/services/international-moving" element={<Navigate to="/services/outside-city-services" replace />} />
           <Route path="/services/:slug" element={<ServiceDetailsPage />} />
           <Route path="/city/:citySlug" element={<CityServicePage />} />
+          <Route path="/packers-movers-madurai" element={<Navigate to="/city/madurai" replace />} />
           <Route
             path="/packers-movers-ahmedabad"
             element={<ServiceCitySeoPage pageKey="packers-movers-ahmedabad" />}
@@ -71,8 +85,9 @@ function AppShell() {
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
           <Route path="/cookie-policy" element={<CookiePolicyPage />} />
           <Route path="/sitemap" element={<SitemapPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       {!hideSiteChrome && <Footer />}
       {!hideSiteChrome && (

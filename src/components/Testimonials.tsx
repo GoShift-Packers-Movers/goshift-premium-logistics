@@ -35,7 +35,7 @@ export default function Testimonials() {
           <span className="inline-block rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent mb-4 tracking-wide uppercase">
             Testimonials
           </span>
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+          <h2 id="testimonials-heading" className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             What Our <span className="text-gradient">Customers Say</span>
           </h2>
         </motion.div>

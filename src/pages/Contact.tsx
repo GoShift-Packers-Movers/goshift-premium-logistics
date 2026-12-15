@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, CheckCircle, AlertCircle } from "lucide-react";
 import { submitToFormspree } from "@/lib/formspree";
+import { Seo } from "@/components/Seo";
 
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -31,6 +32,11 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-background pt-24">
+      <Seo
+        title="Contact GoShift | Customer Support & Madurai HQ"
+        description="Call +91-9384900568 or email hello@goshift.in for shifting quotes, billing support, and booking help daily from 9 AM to 9 PM."
+        canonical="/contact"
+      />
       <main className="pb-20">
         {/* Hero */}
         <section className="py-16 lg:py-20">

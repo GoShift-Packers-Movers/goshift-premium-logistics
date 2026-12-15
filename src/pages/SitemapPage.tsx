@@ -11,19 +11,24 @@ const primaryLinks = [
 
 const serviceLinks = [
   { label: "House Shifting Services", to: "/services/house-shifting" },
-  { label: "Bike Shifting Services", to: "/services/office-relocation" },
-  { label: "Packers and Movers Services", to: "/services/vehicle-transport" },
-  { label: "Delivery Services", to: "/services/warehouse-storage" },
-  { label: "Intra-City Delivery Service", to: "/services/packing-moving" },
-  { label: "Outside City Services", to: "/services/international-moving" },
+  { label: "Bike Shifting Services", to: "/services/bike-shifting" },
+  { label: "Packers and Movers Services", to: "/services/packers-and-movers" },
+  { label: "Delivery Services", to: "/services/delivery-services" },
+  { label: "Intra-City Delivery Service", to: "/services/intra-city-delivery" },
+  { label: "Outside City Services", to: "/services/outside-city-services" },
 ];
 
 const cityLinks = [
+  { label: "Madurai", to: "/city/madurai" },
   { label: "Chennai", to: "/city/chennai" },
-  { label: "Coimbatore", to: "/city/coimbatore" },
-  { label: "Tirunelveli", to: "/city/tirunelveli" },
-  { label: "Tiruchirappalli", to: "/city/tiruchirappalli" },
   { label: "Theni", to: "/city/theni" },
+  { label: "Tirunelveli", to: "/city/tirunelveli" },
+  { label: "Dindigul", to: "/city/dindigul" },
+  { label: "Bangalore", to: "/city/bangalore" },
+  { label: "Sivakasi", to: "/city/sivakasi" },
+  { label: "Virudhunagar", to: "/city/virudhunagar" },
+  { label: "Coimbatore", to: "/city/coimbatore" },
+  { label: "Tiruchirappalli", to: "/city/tiruchirappalli" },
 ];
 
 const seoLandingLinks = [

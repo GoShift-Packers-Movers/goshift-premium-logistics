@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Seo } from "@/components/Seo";
 
 const posts = [
   {
@@ -37,6 +38,11 @@ const posts = [
 export default function BlogListPage() {
   return (
     <div className="min-h-screen bg-background pt-24">
+      <Seo
+        title="Moving Guides, Shifting Checklists & Tips | GoShift Blog"
+        description="Read practical house shifting checklists, packing tips, bike transport guides, and moving cost breakdowns from the GoShift team."
+        canonical="/blog"
+      />
       <main>
         {/* Hero */}
         <section className="py-16 lg:py-20">

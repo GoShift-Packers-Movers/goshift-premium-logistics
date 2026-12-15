@@ -1,0 +1,34 @@
+# GoShift | Packers and Movers & Truck Transport Services
+
+> GoShift is an Indian packers and movers, house shifting, bike shifting, and truck transport platform headquartered in Madurai, Tamil Nadu.
+
+## Core Services
+
+- [Home](https://goshift.in/): Overview, Price Estimator, service catalog, and customer testimonials
+- [Services Overview](https://goshift.in/services): All moving and delivery service lines
+- [House Shifting Services](https://goshift.in/services/house-shifting): Within-city and inter-city residential relocation
+- [Bike Shifting Services](https://goshift.in/services/bike-shifting): Doorstep two-wheeler packing and carrier transport
+- [Packers and Movers](https://goshift.in/services/packers-and-movers): Complete household and compact city shifting
+- [Delivery Services](https://goshift.in/services/delivery-services): On-demand mini-truck and tempo deliveries
+- [Pricing & Estimator](https://goshift.in/pricing): Instant indicative moving cost estimator
+
+## City Pages
+
+- [Madurai (HQ)](https://goshift.in/city/madurai): IBA-approved packers and movers in Madurai & South Tamil Nadu
+- [Chennai](https://goshift.in/city/chennai): Door-to-door packers and movers in Chennai
+- [Theni](https://goshift.in/city/theni): Packers and movers in Theni
+- [Tirunelveli](https://goshift.in/city/tirunelveli): Packers and movers in Tirunelveli
+- [Dindigul](https://goshift.in/city/dindigul): Packers and movers in Dindigul
+- [Bangalore](https://goshift.in/city/bangalore): Packers and movers between Bangalore and South Tamil Nadu
+- [Sivakasi](https://goshift.in/city/sivakasi): Packers and movers in Sivakasi
+- [Virudhunagar](https://goshift.in/city/virudhunagar): Packers and movers in Virudhunagar
+- [Coimbatore](https://goshift.in/city/coimbatore): Packers and movers in Coimbatore
+- [Ahmedabad](https://goshift.in/packers-movers-ahmedabad): Packers and movers in Ahmedabad
+- [Mumbai](https://goshift.in/mini-truck-mumbai): Mini truck transport in Mumbai
+- [Delhi](https://goshift.in/intercity-transport-delhi): Intercity transport from Delhi
+
+## Company & Support
+
+- [About GoShift](https://goshift.in/about): Founding story and service coverage
+- [Contact Us](https://goshift.in/contact): Madurai HQ address, support phone lines, and email
+- [Mobile Apps](https://goshift.in/apps): Customer and Driver Android apps

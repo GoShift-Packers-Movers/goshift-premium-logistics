@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
           <span className="inline-block rounded-full bg-accent/15 px-4 py-1.5 text-xs font-semibold text-accent mb-4 tracking-wide uppercase">
             Why GoShift
           </span>
-          <h2 className="text-3xl font-bold text-primary-foreground sm:text-4xl lg:text-5xl">
+          <h2 id="why-goshift-heading" className="text-3xl font-bold text-primary-foreground sm:text-4xl lg:text-5xl">
             Trusted by <span className="text-gradient">50,000+ Families</span>
           </h2>
           <p className="mt-4 text-primary-foreground/60 text-lg">

@@ -1,5 +1,56 @@
-User-agent: *
+# GoShift (https://goshift.in/) robots.txt
+# Search & AI Search crawlers: explicitly allowed for Google, Bing, Apple, ChatGPT Search, Claude Search, and Perplexity
+
+User-agent: Googlebot
 Allow: /
+Disallow: /shared-booking/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: Applebot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /shared-booking/
+
+# Gemini / Vertex grounding & training control
+User-agent: Google-Extended
+Allow: /
+Disallow: /shared-booking/
+
+# AI model training crawlers (separated from search bots)
+User-agent: GPTBot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: CCBot
+Allow: /
+Disallow: /shared-booking/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /shared-booking/
+
+# Default rule for all other crawlers
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /shared-booking/
 
 Sitemap: https://goshift.in/sitemap.xml
-

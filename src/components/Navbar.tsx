@@ -12,8 +12,8 @@ const navItems = [
     to: "/services",
     children: [
       { label: "House Shifting Services", to: "/services/house-shifting" },
-      { label: "Bike Shifting Services", to: "/services/office-relocation" },
-      { label: "Delivery Services", to: "/services/warehouse-storage" },
+      { label: "Bike Shifting Services", to: "/services/bike-shifting" },
+      { label: "Delivery Services", to: "/services/delivery-services" },
     ],
   },
   { label: "Gallery", to: "/gallery" },
@@ -46,8 +46,9 @@ export default function Navbar() {
           <img
             src={logo}
             alt="GoShift logo"
+            width={140}
+            height={56}
             className="h-14 w-auto object-contain"
-            loading="lazy"
           />
          
         </a>
@@ -61,7 +62,7 @@ export default function Navbar() {
               : "bg-accent-gradient text-accent-foreground shadow-glow";
 
             return (
-              <div key={item.label} className="relative group">
+              <div key={item.label} className={`relative group ${isOffers ? "ml-2" : ""}`}>
                 {isOffers && (
                   <>
                     {/* Water ripple effect around Offers pill */}
@@ -154,6 +155,9 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
+          type="button"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
           className="rounded-lg p-2 text-foreground lg:hidden hover:bg-secondary"
         >

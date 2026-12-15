@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Play, Calculator, MapPin, Truck, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-logistics.png";
+import heroImage from "@/assets/hero-logistics.jpg";
 import { GooglePlayStoreButton } from "@/components/GooglePlayStoreButton";
 import { PLAY_STORE_CUSTOMER_APP, PLAY_STORE_DRIVER_APP } from "@/lib/playStoreLinks";
 
@@ -43,6 +43,7 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
+              id="hero-heading"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -78,7 +79,7 @@ export default function HeroSection() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
-                href="https://www.instagram.com/goshift"
+                href="https://www.instagram.com/go_shift"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 rounded-xl glass-dark px-6 py-4 text-base font-medium text-primary-foreground/90 transition-all hover:bg-primary-foreground/10"
@@ -168,11 +169,12 @@ export default function HeroSection() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   {/* Pickup Location */}
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
-                      <MapPin className="h-3.5 w-3.5 text-accent" />
+                    <label htmlFor="hero-pickup" className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                      <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       <span>Pickup Location</span>
-                    </div>
+                    </label>
                     <input
+                      id="hero-pickup"
                       type="text"
                       placeholder="e.g. Mumbai"
                       className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent/60 focus:ring-2 focus:ring-accent/25 focus:outline-none transition"
@@ -181,11 +183,12 @@ export default function HeroSection() {
 
                   {/* Drop Location */}
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
-                      <MapPin className="h-3.5 w-3.5 text-accent" />
+                    <label htmlFor="hero-drop" className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                      <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       <span>Drop Location</span>
-                    </div>
+                    </label>
                     <input
+                      id="hero-drop"
                       type="text"
                       placeholder="e.g. Delhi"
                       className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent/60 focus:ring-2 focus:ring-accent/25 focus:outline-none transition"
@@ -194,11 +197,12 @@ export default function HeroSection() {
 
                   {/* Service Type */}
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
-                      <Truck className="h-3.5 w-3.5 text-accent" />
+                    <label htmlFor="hero-service" className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                      <Truck className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       <span>Service Type</span>
-                    </div>
+                    </label>
                     <select
+                      id="hero-service"
                       className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-700 focus:border-accent/60 focus:ring-2 focus:ring-accent/25 focus:outline-none transition"
                       defaultValue=""
                     >
@@ -213,11 +217,12 @@ export default function HeroSection() {
 
                   {/* Coupon Code */}
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
-                      <Tag className="h-3.5 w-3.5 text-accent" />
+                    <label htmlFor="hero-coupon" className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                      <Tag className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       <span>Coupon Code</span>
-                    </div>
+                    </label>
                     <input
+                      id="hero-coupon"
                       type="text"
                       placeholder="e.g. GOSHIFT20"
                       className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-accent/60 focus:ring-2 focus:ring-accent/25 focus:outline-none transition"

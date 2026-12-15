@@ -12,7 +12,21 @@ const services = [
   "Intra-City Delivery Service",
   "Outside City Services",
 ];
-const cities = ["Chennai", "Coimbatore", "Tirunelveli", "Tiruchirappalli", "Theni"];
+const cities = [
+  { label: "Madurai", to: "/city/madurai" },
+  { label: "Chennai", to: "/city/chennai" },
+  { label: "Theni", to: "/city/theni" },
+  { label: "Tirunelveli", to: "/city/tirunelveli" },
+  { label: "Dindigul", to: "/city/dindigul" },
+  { label: "Bangalore", to: "/city/bangalore" },
+  { label: "Sivakasi", to: "/city/sivakasi" },
+  { label: "Virudhunagar", to: "/city/virudhunagar" },
+  { label: "Coimbatore", to: "/city/coimbatore" },
+  { label: "Tiruchirappalli", to: "/city/tiruchirappalli" },
+  { label: "Ahmedabad", to: "/packers-movers-ahmedabad" },
+  { label: "Mumbai", to: "/mini-truck-mumbai" },
+  { label: "Delhi", to: "/intercity-transport-delhi" },
+];
 const legal = [
   "Privacy Policy",
   "Delete Account",
@@ -39,31 +53,31 @@ export default function Footer() {
               <img
                 src={logo}
                 alt="GoShift logo"
+                width={120}
+                height={40}
                 className="h-10 w-auto object-cover"
                 loading="lazy"
               />
             </div>
             <p className="text-sm text-primary-foreground/80 leading-relaxed mb-5">
-              India's most trusted logistics and shifting partner. Moving homes, offices, and vehicles safely since 2018.
+              India's most trusted logistics and shifting partner. Moving homes, offices, and vehicles safely since 2026.
             </p>
             <div className="flex gap-3">
-              {[Facebook, Instagram, Linkedin, Youtube].map((Icon, i) => (
+              {[
+                { Icon: Facebook, href: "https://www.facebook.com/share/188hh18KBY/", label: "GoShift on Facebook" },
+                { Icon: Instagram, href: "https://www.instagram.com/go_shift", label: "GoShift on Instagram" },
+                { Icon: Linkedin, href: "https://www.linkedin.com/in/go-shift-packers-and-movers-%C2%AE-01283a167/", label: "GoShift on LinkedIn" },
+                { Icon: Youtube, href: "https://youtube.com/@goshiftpackersandmovers", label: "GoShift on YouTube" },
+              ].map(({ Icon, href, label }, i) => (
                 <a
-                  key={i}
-                  href={
-                    i === 0
-                      ? "https://www.facebook.com/share/188hh18KBY/"
-                      : i === 1
-                      ? "https://www.instagram.com/go_shift"
-                      : i === 2
-                      ? "https://www.linkedin.com/in/go-shift-packers-and-movers-%C2%AE-01283a167/"
-                      : "https://youtube.com/@goshiftpackersandmovers?si=wuSclD0fxdS_Zokw"
-                  }
+                  key={label}
+                  href={href}
+                  aria-label={label}
                   target="_blank"
                   rel="noreferrer"
                   className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:scale-105 ${socialColors[i]}`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -90,7 +104,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-display text-sm font-bold text-primary-foreground mb-4">Services</h4>
+            <h2 id="footer-services" className="font-display text-sm font-bold text-primary-foreground mb-4">Services</h2>
             <ul className="space-y-2.5">
               {services.map((s) => (
                 <li key={s}>
@@ -99,14 +113,14 @@ export default function Footer() {
                       s === "House Shifting Services"
                         ? "/services/house-shifting"
                         : s === "Bike Shifting Services"
-                        ? "/services/office-relocation"
+                        ? "/services/bike-shifting"
                         : s === "Packers and Movers Services"
-                        ? "/services/vehicle-transport"
+                        ? "/services/packers-and-movers"
                         : s === "Delivery Services"
-                        ? "/services/warehouse-storage"
+                        ? "/services/delivery-services"
                         : s === "Intra-City Delivery Service"
-                        ? "/services/packing-moving"
-                        : "/services/international-moving"
+                        ? "/services/intra-city-delivery"
+                        : "/services/outside-city-services"
                     }
                     className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
                   >
@@ -119,25 +133,15 @@ export default function Footer() {
 
           {/* Cities */}
           <div>
-            <h4 className="font-display text-sm font-bold text-primary-foreground mb-4">Service Cities</h4>
+            <h2 id="footer-cities" className="font-display text-sm font-bold text-primary-foreground mb-4">Service Cities</h2>
             <ul className="space-y-2.5">
               {cities.map((c) => (
-                <li key={c}>
+                <li key={c.to}>
                   <Link
-                    to={
-                      c === "Chennai"
-                        ? "/city/chennai"
-                        : c === "Coimbatore"
-                        ? "/city/coimbatore"
-                        : c === "Tirunelveli"
-                        ? "/city/tirunelveli"
-                        : c === "Tiruchirappalli"
-                        ? "/city/tiruchirappalli"
-                        : "/city/theni"
-                    }
+                    to={c.to}
                     className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
                   >
-                    {c}
+                    {c.label}
                   </Link>
                 </li>
               ))}
@@ -146,7 +150,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-display text-sm font-bold text-primary-foreground mb-4">Contact Us</h4>
+            <h2 id="footer-contact" className="font-display text-sm font-bold text-primary-foreground mb-4">Contact Us</h2>
             <div className="space-y-3">
               <a
                 href="tel:+919384900568"
@@ -190,7 +194,7 @@ export default function Footer() {
 
           <div className="order-1 flex justify-center lg:order-2 lg:self-center">
             <a
-              href="https://navikxtechnologies.com"
+              href="https://navikx.com"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex max-w-full items-center gap-3 rounded-full border border-primary-foreground/20 bg-primary-foreground/[0.08] px-4 py-2.5 pl-2 shadow-sm backdrop-blur-sm transition-all hover:border-[#cba345]/50 hover:bg-primary-foreground/[0.12]"

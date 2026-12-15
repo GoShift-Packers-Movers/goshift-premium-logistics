@@ -66,7 +66,7 @@ export default function FAQSection() {
           <span className="inline-block rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent mb-4 tracking-wide uppercase">
             FAQ
           </span>
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+          <h2 id="faq-heading" className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Frequently Asked <span className="text-gradient">Questions</span>
           </h2>
         </motion.div>
